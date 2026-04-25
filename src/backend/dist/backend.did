@@ -1,0 +1,134 @@
+type UserRole = 
+ variant {
+   admin;
+   player;
+ };
+type UserProfilePublic = 
+ record {
+   contact: text;
+   createdAt: Timestamp;
+   id: UserId;
+   isActive: bool;
+   name: text;
+   role: UserRole;
+   uid: text;
+   walletBalance: nat;
+ };
+type UserId = principal;
+type TxType = 
+ variant {
+   credit;
+   debit;
+ };
+type Transaction = 
+ record {
+   amount: nat;
+   balanceAfter: nat;
+   description: text;
+   id: nat;
+   timestamp: Timestamp;
+   txType: TxType;
+   userId: UserId;
+ };
+type Timestamp = int;
+type PrizeStructure = 
+ record {
+   first: nat;
+   second: nat;
+ };
+type ParticipantStatus = 
+ variant {
+   completed;
+   joined;
+   lost;
+   won;
+ };
+type ParticipantPublic = 
+ record {
+   contact: text;
+   joinedAt: Timestamp;
+   matchId: MatchId;
+   name: text;
+   status: ParticipantStatus;
+   uid: text;
+   userId: UserId;
+ };
+type MatchType = 
+ variant {
+   BR;
+   CS;
+ };
+type MatchStatus = 
+ variant {
+   cancelled;
+   completed;
+   live;
+   upcoming;
+ };
+type MatchPublic = 
+ record {
+   entryFee: nat;
+   id: MatchId;
+   matchType: MatchType;
+   name: text;
+   participantCount: nat;
+   prizeStructure: PrizeStructure;
+   roomId: opt text;
+   roomPassword: opt text;
+   startTime: Timestamp;
+   status: MatchStatus;
+ };
+type MatchId = nat;
+service : {
+  addBalance: (amount: nat) -> (variant {
+                                  ok: nat;
+                                  userNotFound;
+                                });
+  addMatch: (name: text, matchType: MatchType, entryFee: nat, prizeFirst:
+   nat, prizeSecond: nat, startTime: Timestamp) -> (MatchId);
+  getBalance: () -> (opt nat) query;
+  getMatch: (matchId: MatchId) -> (opt MatchPublic) query;
+  getMyMatchHistory: () ->
+   (vec record {
+          match: MatchPublic;
+          status: ParticipantStatus;
+        }) query;
+  getMyMatches: () -> (vec MatchPublic) query;
+  getMyProfile: () -> (opt UserProfilePublic) query;
+  getMyWinnings: () -> (nat) query;
+  getParticipants: (matchId: MatchId) -> (vec ParticipantPublic) query;
+  getRoomDetails: (matchId: MatchId) ->
+   (opt record {
+          password: text;
+          roomId: text;
+          startTime: Timestamp;
+        }) query;
+  getTransactionHistory: () -> (vec Transaction) query;
+  getUserProfile: (userId: UserId) -> (opt UserProfilePublic) query;
+  joinMatch: (matchId: MatchId, name: text, uid: text, contact: text) ->
+   (variant {
+      alreadyJoined;
+      insufficientBalance;
+      matchNotFound;
+      matchNotJoinable;
+      ok;
+    });
+  listMatches: (matchType: opt MatchType) -> (vec MatchPublic) query;
+  listUsers: () -> (vec UserProfilePublic) query;
+  markWinners: (matchId: MatchId, firstPlaceUserId: UserId,
+   secondPlaceUserId: UserId) ->
+   (variant {
+      alreadyCompleted;
+      matchNotFound;
+      ok;
+      participantNotFound;
+    });
+  registerUser: (name: text, uid: text, contact: text) -> (bool);
+  setUserActive: (targetId: UserId, isActive: bool) -> (bool);
+  updateMatch: (matchId: MatchId, name: text, entryFee: nat, prizeFirst: 
+   nat, prizeSecond: nat, startTime: Timestamp, status: MatchStatus) ->
+   (bool);
+  updateMyProfile: (name: text, uid: text, contact: text) -> (bool);
+  uploadRoomDetails: (matchId: MatchId, roomId: text, password: text) ->
+   (bool);
+}

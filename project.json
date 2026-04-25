@@ -1,0 +1,25 @@
+{
+  "overview": "Pak Tournaments is a mobile-first web app for managing Free Fire esports tournaments. Features BR (Battle Royale) and CS (Clash Squad) game modes with neon dark gaming UI, user authentication, wallet-based entry fees, countdown timers, room details, and an admin panel.",
+  "features": [
+    "BR and CS tournament modes with 3 matches each",
+    "Neon dark gaming UI with glowing cyan effects",
+    "User authentication and profile management",
+    "Wallet system for entry fees and prize tracking",
+    "Match join flow with payment confirmation",
+    "Room ID and password with countdown timer",
+    "User dashboard with match history and winnings",
+    "Admin panel for match management and winner marking",
+    "Email notifications for match reminders and results",
+    "Fair play and refund policy pages"
+  ],
+  "category": "gaming",
+  "tags": [
+    "gaming",
+    "esports",
+    "tournaments",
+    "free-fire",
+    "dark-mode",
+    "mobile-first"
+  ],
+  "last_updated": "2026-04-25T09:04:45.287Z"
+}

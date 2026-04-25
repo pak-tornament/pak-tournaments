@@ -1,0 +1,94 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MatchId__543136929 = Nat;
+type MatchStatus__487432672 = {#cancelled; #completed; #live; #upcoming};
+type MatchType__664296112 = {#BR; #CS};
+type Match__901782627 =
+  {
+    var entryFee : Nat;
+    id : MatchId__543136929;
+    matchType : MatchType__664296112;
+    var name : Text;
+    var participantCount : Nat;
+    var prizeStructure : PrizeStructure__539432669;
+    var roomDetails : ?RoomDetails__466510503;
+    var startTime : Timestamp__301639476;
+    var status : MatchStatus__487432672
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ParticipantStatus__320833582 = {#completed; #joined; #lost; #won};
+type Participant__425042791 =
+  {
+    var contact : Text;
+    joinedAt : Timestamp__301639476;
+    matchId : MatchId__543136929;
+    var name : Text;
+    var status : ParticipantStatus__320833582;
+    var uid : Text;
+    userId : UserId__158757552
+  };
+type PrizeStructure__539432669 = {first : Nat; second : Nat};
+type RoomDetails__466510503 = {var password : Text; var roomId : Text};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type Transaction__15087323 =
+  {
+    amount : Nat;
+    balanceAfter : Nat;
+    description : Text;
+    id : Nat;
+    timestamp : Timestamp__301639476;
+    txType : TxType__466529462;
+    userId : UserId__158757552
+  };
+type TxType__466529462 = {#credit; #debit};
+type UserId__158757552 = Principal;
+type UserProfile__1009003526 =
+  {
+    var contact : Text;
+    createdAt : Timestamp__301639476;
+    id : UserId__158757552;
+    var isActive : Bool;
+    var name : Text;
+    var role : UserRole__887406725;
+    var uid : Text;
+    var walletBalance : Nat
+  };
+type UserRole__887406725 = {#admin; #player};
+actor {
+  stable matchIdRef : {var n : Nat};
+  stable matches :
+    {
+      var root : Node__46230540<MatchId__543136929, Match__901782627>;
+      var size : Nat__490723111
+    };
+  stable participants :
+    {
+      var root :
+        Node__46230540<(UserId__158757552, MatchId__543136929),
+                        Participant__425042791>;
+      var size : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__15087323]];
+      var elementIndex : Nat__490723111
+    };
+  stable txIdRef : {var n : Nat};
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__1009003526>;
+      var size : Nat__490723111
+    }
+};
